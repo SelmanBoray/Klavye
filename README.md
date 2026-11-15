@@ -1,116 +1,128 @@
 # Klavye
 
-Turkish Q keyboard for Android that follows SwiftKey's layout (key positions, widths, number row, long-press characters). It has no internet permission and no telemetry, no dependencies beyond the Android framework, and the release APK is about 410 KB.
+*[Türkçe](README.tr.md)*
 
-## Ne bu?
+**A lightweight Turkish Q keyboard for Android that requests no permissions at all, not even internet access.**
 
-SwiftKey'in Türkçe Q düzenini (tuş yerleri, genişlikler, sayı satırı, uzun basma harfleri) birebir izleyen, sıfırdan yazılmış hafif bir Android klavye.
+Klavye ("keyboard" in Turkish) is a native Android input method written from scratch in Kotlin. Its key positions, key widths, number row and long-press characters follow SwiftKey's Turkish Q layout, so it feels familiar to SwiftKey users, but it is built to be small and private:
 
-Neden yazıldı: SwiftKey'in telemetri servisi telefonda (Redmi) ana thread'i kilitleyip "uygulama yanıt vermiyor" hataları veriyordu ve klavye bazen açılmıyordu. Aynı düzende ama hafif ve internetsiz bir klavye istendi.
+- **No permissions.** The release APK declares none, so the keyboard cannot reach the network. What you type, the words it learns and your clipboard history stay on the device.
+- **About 410 KB.** That is the size of the release APK, including a 60,000-word Turkish dictionary.
+- **No third-party libraries.** Not even AndroidX. The app uses only the Android framework and the Kotlin standard library.
 
-## Kurulum (hazır APK)
+**[Download the latest APK](https://github.com/SelmanBoray/Klavye/releases/latest)** (Android 8.0+)
 
-1. APK'yı https://github.com/SelmanBoray/Klavye/releases/latest adresinden indir (dosya adı `Klavye-<sürüm>.apk` biçiminde).
-2. Telefonda dosyayı aç. Android bilinmeyen kaynaktan yüklemeye izin isteyecek; dosyayı açan uygulamaya (ör. tarayıcı ya da dosya yöneticisi) izin ver. Xiaomi/HyperOS'ta ek bir güvenlik uyarısı çıkabilir.
-3. Kurulunca "Klavye" uygulamasını aç. Kurulum ekranındaki ilk düğme sistemin klavye ayarlarını açar (Klavye'yi orada etkinleştir), ikinci düğme klavye seçicisini açar (Klavye'yi seç).
+## Why
 
-Doğrulama (isteğe bağlı): APK'nın imza sertifikası SHA-256 parmak izi şudur:
+SwiftKey on the author's phone kept freezing with "app not responding" dialogs, and sometimes the keyboard would not open at all. The goal was the same layout with none of the weight: no account, no cloud, no telemetry, just a keyboard.
+
+## Layout
+
+```
+ 1   2   3   4   5   6   7   8   9   0
+ q   w   e   r   t   y   u   ı   o   p   ğ   ü
+   a   s   d   f   g   h   j   k   l   ş   i
+ ⇧     z   x   c   v   b   n   m   ö   ç     ⌫
+ 123  ☺   ,   [       Türkçe        ]   .   ⏎
+```
+
+Long-press a letter for symbols and accented letters, for example `a` gives `@ â`, `i` gives `÷ î`, `x` gives `₺ $ £ € ¢ ¥`. Two symbol pages sit behind `123`.
+
+## Features
+
+- **Word suggestions** from a 60,000-word Turkish frequency dictionary. You can type without Turkish characters: `cok` suggests `çok`.
+- **Learns as you type.** It remembers the words you use and which word tends to follow which, and uses that to predict the next word.
+- **Emoji panel** with recently used emoji.
+- **Clipboard history**: long-press the emoji key. The last 20 items are kept in memory for one hour; items you pin are saved on the device.
+- **Delete word by word** by holding the delete key.
+- **Shift** cycles lowercase, uppercase, caps lock. Caps lock turns itself off when the text field is cleared, for example after you send a message. Sentences are capitalised automatically where the app asks for it.
+- **Key preview** bubble on each key press, and a dark theme.
+
+### Privacy details
+
+- The app declares no permissions, including `INTERNET`.
+- In password fields, suggestions and learning are switched off.
+- When an app asks keyboards not to learn (for example an incognito browser tab, via `IME_FLAG_NO_PERSONALIZED_LEARNING`), Klavye does not learn.
+- Android backup is disabled (`allowBackup="false"`), so learned words are not copied to cloud backups.
+
+## Install
+
+1. Download `Klavye-<version>.apk` from the [latest release](https://github.com/SelmanBoray/Klavye/releases/latest) on your phone.
+2. Open the file and allow installing from this source when Android asks. Xiaomi/HyperOS may show an extra security warning.
+3. Open the **Klavye** app. The setup screen has one button to enable the keyboard in system settings and one to select it as the default.
+
+The app's interface is in Turkish.
+
+**Verify the download (optional).** The APK's signing certificate SHA-256 fingerprint is:
 
 ```
 4D:08:B2:E0:1D:49:65:C7:27:7D:99:85:EF:47:B3:D7:FA:E8:54:44:2E:A3:A2:F4:52:AC:05:A3:EF:BB:D8:5C
 ```
 
-`apksigner verify --print-certs Klavye-<sürüm>.apk` ile kontrol edilebilir. Güncellemeler aynı anahtarla imzalanır; böylece yeni sürüm eskisinin üstüne kurulur.
+Check it with `apksigner verify --print-certs Klavye-<version>.apk`. Updates are signed with the same key, so a new version installs over the old one.
 
-## Özellikler
+## How it is built
 
-- Türkçe Q düzeni, sayı satırı, Türkçe harfler, uzun basınca ek harf ve semboller
-- Sembol sayfaları
-- Kelime önerileri: yaklaşık 60.000 kelimelik Türkçe sıklık sözlüğü ve yazdıkça kullanıcıdan öğrenme. Öneri satırı yalnız yazmaya başlayınca görünür.
-- Emoji paneli
-- Pano geçmişi: emoji tuşuna uzun bas
-- Silme tuşuna basılı tutunca kelime kelime silme
-- Shift: küçük, büyük, caps lock, küçük (SwiftKey gibi). Mesaj gönderilip alan boşalınca caps lock kendiliğinden kapanır.
-- Tuşa basınca kısa süreli önizleme balonu
-- Koyu tema
+The app is about 5,400 lines of Kotlin (plus about 650 lines of tests). The keyboard is drawn on a custom `View`; there are no XML layout files.
 
-## Bilerek olmayanlar
+| Path (under `app/src/main/java/com/selman/klavye/`) | What it does |
+| --- | --- |
+| `KlavyeService.kt` | The `InputMethodService`: field type detection, editing, shift and suggestion flow |
+| `layout/` | Layout definitions. Key widths are percentages of the keyboard width |
+| `view/` | Keyboard drawing, suggestion strip, key preview and long-press popups |
+| `suggest/` | Suggestion engine and on-device learning |
+| `input/` | Shift state machine and word helpers |
+| `emoji/`, `clipboard/`, `setup/` | Emoji panel, clipboard history, setup screen |
 
-- Otomatik düzeltme yok
-- Kaydırarak yazma (swipe) yok
-- Ayar ekranı yok
+A few details worth a look:
 
-## Gizlilik
+- **Suggestion engine without Android dependencies.** [`SuggestionEngine.kt`](app/src/main/java/com/selman/klavye/suggest/SuggestionEngine.kt) is plain Kotlin, so it is unit-tested on the JVM. The dictionary is packed into a single `CharArray` with no object per word, sorted by an accent-folded form (ç→c, ğ→g, ı→i, ...), and searched with two binary searches per prefix. Scores combine dictionary frequency, how often you used a word, and word-pair (bigram) counts.
+- **Fewer round-trips to the app.** The service keeps its own copy of the text before the cursor and only reads it back from the editor when something changes outside the keyboard, such as the cursor moving or the app clearing the field.
+- **Small by construction.** No libraries, plus R8 code and resource shrinking in release builds.
+- **Reproducible data.** [`tools/build_dict.py`](tools/build_dict.py) builds the dictionary from its source list; [`tools/gen_emoji.py`](tools/gen_emoji.py) generates the emoji table from Unicode's `emoji-test.txt` (15.1).
 
-- `INTERNET` izni yok (manifestte tanımlı değil, uygulama ağa çıkamaz).
-- Telemetri ve analitik yok.
-- Öğrenilen kelimeler ve pano geçmişi yalnız cihazda kalır.
-- Şifre alanlarında öneri ve öğrenme kapalıdır.
-- Bağımlılık yok: AndroidX bile kullanılmıyor, yalnız Android framework. Release APK yaklaşık 410 KB.
+## Build from source
 
-## Gereksinimler
-
-Android 8.0+ (minSdk 26, targetSdk 36). Yalnızca Redmi Note 13 Pro 4G (HyperOS 3 / Android 16) üzerinde denendi; başka cihazlarda sorun çıkarsa issue açılabilir.
-
-## Kaynaktan derleme
-
-JDK 17+ ve Android SDK gerekir.
+Requirements: JDK 17 or newer and the Android SDK (compile SDK 36). The Gradle wrapper is included.
 
 ```
 ./gradlew assembleRelease
 ```
 
-Windows'ta `gradlew.bat assembleRelease`. Çıktı: `app/build/outputs/apk/release/app-release.apk`
-
-Kendi anahtarınla imzalamak için `~/.gradle/gradle.properties` dosyasına şunları tanımla:
-
-```
-KLAVYE_STORE_FILE=C:/yol/anahtar.jks
-KLAVYE_STORE_PASSWORD=...
-KLAVYE_KEY_ALIAS=...
-KLAVYE_KEY_PASSWORD=...
-```
-
-Bunlar tanımlı değilse release APK debug anahtarıyla imzalanır; kendi telefonunda denemek için yeterlidir ama hazır APK'nın üstüne kurulamaz (önce kaldırmak gerekir).
-
-Testler (JVM birim testleri: shift, kelime işlemleri, öneri motoru):
-
-```
-./gradlew testReleaseUnitTest
-```
-
-Kurulum:
+On Windows use `gradlew.bat assembleRelease`. Output: `app/build/outputs/apk/release/app-release.apk`. Install it with:
 
 ```
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-Sonra uygulamayı aç (kurulum ekranı var), Ayarlar'dan klavyeyi etkinleştir ve varsayılan olarak seç.
+To sign with your own key, add these to `~/.gradle/gradle.properties`:
 
-## Proje yapısı
+```
+KLAVYE_STORE_FILE=/path/to/your.jks
+KLAVYE_STORE_PASSWORD=...
+KLAVYE_KEY_ALIAS=...
+KLAVYE_KEY_PASSWORD=...
+```
 
-`app/src/main/java/com/selman/klavye/` altında:
+Without them the release APK is signed with the debug key. That is fine for trying it on your own phone, but it cannot be installed over the published APK; uninstall that first.
 
-- `KlavyeService.kt`: InputMethodService
-- `layout/`: düzen tanımları
-- `view/`: klavye çizimi, öneri satırı, önizleme balonu
-- `input/`: shift ve kelime yardımcıları
-- `suggest/`: öneri motoru
-- `emoji/`
-- `clipboard/`
-- `setup/`
+Unit tests (JVM: shift logic, word helpers, suggestion engine; 79 tests):
 
-Ayrıca:
+```
+./gradlew testReleaseUnitTest
+```
 
-- `tools/build_dict.py`: sözlüğü üretir
-- `tools/gen_emoji.py`: emoji verisini üretir
+## Limits
 
-## Lisans
+- No autocorrect and no swipe typing, by design.
+- No settings screen; the dark theme is the only theme.
+- Turkish only, and the app's text is in Turkish.
+- Tested only on a Redmi Note 13 Pro 4G (HyperOS 3, Android 16). If something breaks on your device, please open an issue.
 
-Kod MIT lisanslıdır (`LICENSE`).
+## License
 
-Sözlük `app/src/main/assets/dict/tr.txt`, Hermit Dave'in [FrequencyWords](https://github.com/hermitdave/FrequencyWords) projesinden (OpenSubtitles 2018 tabanlı) türetilmiştir ve CC BY-SA 4.0 lisanslıdır. Ayrıntı: `app/src/main/assets/dict/KAYNAK.txt`.
+The code is released under the [MIT License](LICENSE).
 
-## Not
+The dictionary [`app/src/main/assets/dict/tr.txt`](app/src/main/assets/dict/tr.txt) is derived from Hermit Dave's [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (based on OpenSubtitles 2018) and is licensed under CC BY-SA 4.0. Details: [`KAYNAK.txt`](app/src/main/assets/dict/KAYNAK.txt).
 
-Bu proje Microsoft veya SwiftKey ile bağlantılı değildir; SwiftKey adı yalnızca düzeni tanımlamak için geçer. SwiftKey'e ait kod, görsel ya da dosya içermez.
+This project is not affiliated with, endorsed by or connected to Microsoft or SwiftKey. SwiftKey is a trademark of Microsoft; the name is used only to describe the keyboard layout. Klavye contains no SwiftKey code, images or files.
