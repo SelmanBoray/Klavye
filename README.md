@@ -4,6 +4,13 @@
 
 **A lightweight Turkish Q keyboard for Android that requests no permissions at all, not even internet access.**
 
+<p>
+  <img src="docs/oneri.png" width="49%" alt="Klavye open under a text field: typing 'cok' without Turkish characters, the suggestion strip offers 'çok'">
+  <img src="docs/uzun-basma.png" width="49%" alt="Long-pressing the x key opens a popup with ₺ $ £ € ¢ ¥ while suggestions for 'yür' are shown">
+</p>
+
+Left: `cok` typed without Turkish characters, and `çok` offered in the middle of the suggestion strip. Right: holding `x` opens the currency symbols. Screenshots of release 0.2.0 on an Android 15 emulator.
+
 Klavye ("keyboard" in Turkish) is a native Android input method written from scratch in Kotlin. Its key positions, key widths, number row and long-press characters follow SwiftKey's Turkish Q layout, so it feels familiar to SwiftKey users, but it is built to be small and private:
 
 - **No permissions.** The release APK declares none, so the keyboard cannot reach the network. What you type, the words it learns and your clipboard history stay on the device.
@@ -16,20 +23,9 @@ Klavye ("keyboard" in Turkish) is a native Android input method written from scr
 
 SwiftKey on the author's phone kept freezing with "app not responding" dialogs, and sometimes the keyboard would not open at all. The goal was the same layout with none of the weight: no account, no cloud, no telemetry, just a keyboard.
 
-## Layout
-
-```
- 1   2   3   4   5   6   7   8   9   0
- q   w   e   r   t   y   u   ı   o   p   ğ   ü
-   a   s   d   f   g   h   j   k   l   ş   i
- ⇧     z   x   c   v   b   n   m   ö   ç     ⌫
- 123  ☺   ,   [       Türkçe        ]   .   ⏎
-```
-
-Long-press a letter for symbols and accented letters, for example `a` gives `@ â`, `i` gives `÷ î`, `x` gives `₺ $ £ € ¢ ¥`. Two symbol pages sit behind `123`.
-
 ## Features
 
+- **Long-press for symbols and accented letters**: `a` gives `@ â`, `i` gives `÷ î`, `x` gives `₺ $ £ € ¢ ¥`. Two symbol pages sit behind `123`.
 - **Word suggestions** from a 60,000-word Turkish frequency dictionary. You can type without Turkish characters: `cok` suggests `çok`.
 - **Learns as you type.** It remembers the words you use and which word tends to follow which, and uses that to predict the next word.
 - **Emoji panel** with recently used emoji.

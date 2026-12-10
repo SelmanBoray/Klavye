@@ -4,6 +4,13 @@
 
 **Hiçbir izin istemeyen, internet izni bile olmayan hafif bir Android Türkçe Q klavyesi.**
 
+<p>
+  <img src="docs/oneri.png" width="49%" alt="Metin alanının altında açık Klavye: Türkçe karakter kullanmadan 'cok' yazılmış, öneri şeridinde 'çok' çıkıyor">
+  <img src="docs/uzun-basma.png" width="49%" alt="x tuşuna uzun basınca ₺ $ £ € ¢ ¥ penceresi açılıyor, öneri şeridinde 'yür' için öneriler var">
+</p>
+
+Solda: Türkçe karakter kullanmadan `cok` yazıldı, öneri şeridinin ortasında `çok` var. Sağda: `x` tuşuna uzun basınca para birimi sembolleri açılıyor. Ekran görüntüleri 0.2.0 sürümünden, Android 15 emülatöründe alındı.
+
 Klavye, Kotlin ile sıfırdan yazılmış native bir Android giriş yöntemidir. Tuş yerleri, tuş genişlikleri, sayı satırı ve uzun basma karakterleri SwiftKey'in Türkçe Q düzenini izler; SwiftKey kullananlara tanıdık gelir. Ama küçük ve gizliliğe saygılı olacak şekilde yazıldı:
 
 - **İzin yok.** Release APK hiçbir izin tanımlamaz, dolayısıyla klavye ağa çıkamaz. Yazdıkların, öğrendiği kelimeler ve pano geçmişin cihazda kalır.
@@ -16,20 +23,9 @@ Klavye, Kotlin ile sıfırdan yazılmış native bir Android giriş yöntemidir.
 
 Yazarın telefonunda SwiftKey sık sık donup "uygulama yanıt vermiyor" hatası veriyordu, klavye bazen hiç açılmıyordu. Amaç aynı düzeni ağırlığı olmadan elde etmekti: hesap yok, bulut yok, telemetri yok, yalnız klavye.
 
-## Düzen
-
-```
- 1   2   3   4   5   6   7   8   9   0
- q   w   e   r   t   y   u   ı   o   p   ğ   ü
-   a   s   d   f   g   h   j   k   l   ş   i
- ⇧     z   x   c   v   b   n   m   ö   ç     ⌫
- 123  ☺   ,   [       Türkçe        ]   .   ⏎
-```
-
-Bir harfe uzun basınca semboller ve şapkalı harfler çıkar; örneğin `a` için `@ â`, `i` için `÷ î`, `x` için `₺ $ £ € ¢ ¥`. `123` tuşunun arkasında iki sembol sayfası var.
-
 ## Özellikler
 
+- **Uzun basınca semboller ve şapkalı harfler**: `a` için `@ â`, `i` için `÷ î`, `x` için `₺ $ £ € ¢ ¥`. `123` tuşunun arkasında iki sembol sayfası var.
 - **Kelime önerileri**, 60.000 kelimelik Türkçe sıklık sözlüğünden. Türkçe karakter kullanmadan yazabilirsin: `cok` yazınca `çok` önerilir.
 - **Yazdıkça öğrenir.** Kullandığın kelimeleri ve hangi kelimenin hangisinden sonra geldiğini hatırlar, bununla sonraki kelimeyi tahmin eder.
 - **Emoji paneli**, son kullanılan emojilerle.
